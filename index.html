@@ -3,231 +3,809 @@
 <head>
     <meta charset="UTF-8">
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Rayees",
-  "url": "https://rayees004.github.io/"
-}
-</script>
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mohammed Rayees C",
+      "alternateName": "Rayees",
+      "url": "https://rayees004.github.io/",
+      "jobTitle": ["Python Fullstack Developer", "Data Analyst", "Freelance Web Developer"]
+    }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohammed Rayees C | Full Stack Developer</title>
-    <meta name="description" content="Mohammed Rayees C is a Full Stack Developer and freelancer specializing in Django, Python, web development, and mobile applications.">
-    
-    <meta name="google-site-verification" content="T1rYZ6xzWLF4RsjvLK2C9Ai8_BaW6E3okeG7Qdef2ac" />
+    <title>Mohammed Rayees C | Python Fullstack Developer &amp; Data Analyst</title>
+    <meta name="description" content="Portfolio of Mohammed Rayees C — Python Fullstack Developer, Data Analyst, and Freelance Web Developer specializing in Python, Django, React, Node.js, Streamlit, Power BI, and modern web solutions.">
+    <meta name="google-site-verification" content="T1rYZ6xzWLF4RsjvLK2C9Ai8_BaW6E3okeG7Qdef2ac">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
     <link rel="shortcut icon" href="images/mypicture.png" type="image/x-icon">
+
+    <!-- Three.js for 3D WebGL Scroll Background -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
     <!-- EmailJS API -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <!-- Portfolio Logic -->
+    <script defer src="script.js?v=3"></script>
 </head>
 <body>
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Three.js 3D WebGL Canvas + Ambient Glow -->
+    <canvas id="three-bg-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glows" aria-hidden="true">
+        <div class="glow-orb orb-blue"></div>
+        <div class="glow-orb orb-yellow"></div>
+    </div>
+
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#" class="logo">Rayees<span>.dev</span></a>
-            <ul class="nav-links">
+            <a href="#home" class="logo">
+                <span class="logo-bracket">&lt;</span>Rayees<span class="logo-accent">.dev</span><span class="logo-bracket">/&gt;</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="nav-cta">Contact</a></li>
             </ul>
-            <div class="hamburger">
-                <div class="line"></div>
-                <div class="line"></div>
-                <div class="line"></div>
-            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="line"></span>
+                <span class="line"></span>
+                <span class="line"></span>
+            </button>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <header class="hero" id="home">
-        <div class="hero-content reveal">
-            <h2 class="greeting">Hello, I'm</h2>
-            <h1 class="name">Rayees</h1>
-            <h3 class="role">I am a <span class="typewriter"></span></h3>
-            <p class="hero-description">Building responsive, scalable web and mobile applications from end to end. Let's create something amazing together.</p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn primary-btn">View My Work</a>
-                <a href="#contact" class="btn secondary-btn">Contact Me</a>
+        <div class="container hero-grid">
+            <div class="hero-content reveal-item in-view">
+                <div class="status-pill">
+                    <span class="pulse-dot"></span>
+                    <span>Open to Freelance &amp; Tech Collaborations</span>
+                </div>
+                <p class="greeting">Hello, I'm</p>
+                <h1 class="name">Mohammed <span class="highlight-gradient">Rayees</span> C</h1>
+                <h2 class="role-line">
+                    <span class="role-prefix">I'm a</span>
+                    <span class="typewriter" aria-live="polite">Python Fullstack Developer.</span>
+                </h2>
+                <p class="hero-description">
+                    Bridging full-stack engineering and data intelligence. I build scalable web platforms,
+                    interactive analytics dashboards, and hands-on learning systems from concept to deployment.
+                </p>
+
+                <!-- 3 Job Role Pills -->
+                <div class="hero-role-tags">
+                    <span class="role-chip chip-blue">Python Fullstack Developer</span>
+                    <span class="role-chip chip-yellow">Data Analyst</span>
+                    <span class="role-chip chip-outline">Freelance Web Developer</span>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <span>Explore Projects</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                    <a href="#contact" class="btn btn-yellow">
+                        <span>Get In Touch</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3D Profile Showcase Card -->
+            <div class="hero-visual reveal-item in-view" style="--delay: 120ms;">
+                <div class="hero-visual-stage">
+                    <div class="card-3d hero-3d-frame" data-tilt-intensity="10">
+                        <div class="card-3d-backplate plate-blue backplate-tl"></div>
+                        <div class="card-3d-backplate plate-yellow backplate-br"></div>
+                        <div class="card-3d-surface hero-frame-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="frame-corner tl"></div>
+                            <div class="frame-corner br"></div>
+                            <div class="profile-img-wrap">
+                                <img src="images/my%20photo.png" alt="Mohammed Rayees C" class="profile-img">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-floating-badge badge-top">
+                        <span class="badge-label">Current Role</span>
+                        <strong>Data Analyst Faculty</strong>
+                    </div>
+                    <div class="hero-floating-badge badge-bottom">
+                        <span class="badge-label">Core Stack</span>
+                        <strong>Python • React • Power BI</strong>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="hero-visual">
-            <div class="glow-orb orb-1"></div>
-            <div class="glow-orb orb-2"></div>
-            <div class="glow-orb orb-3"></div>
-            <div class="profile-img-container">
-                <img src="images/my photo.png" alt="Rayees Profile Picture" class="profile-img">
-            </div>
-        </div>
+
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+            <span class="scroll-cue-text">SCROLL</span>
+            <span class="scroll-cue-line"></span>
+        </a>
     </header>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="section-title reveal">
-            <h2>About Me</h2>
-            <div class="underline"></div>
-        </div>
-        <div class="about-content reveal">
-            <p>I am a passionate <strong>Full Stack Developer</strong> and <strong>Freelancer</strong> dedicated to delivering impactful digital solutions. I specialize in building robust backend architectures and crafting stunning, performant frontends.</p>
-            <p>Whether it's a dynamic web application powered by modern frameworks or a cross-platform mobile app, I focus on writing clean, scalable code that solves real-world problems.</p>
-            
-            <div class="skills-container reveal" style="transition-delay: 200ms;">
-                <h3 class="skills-title">My Skills & Expertise</h3>
-                <div class="skills-grid">
-                    <span class="skill-badge">React</span>
-                    <span class="skill-badge">Django</span>
-                    <span class="skill-badge">Django REST Framework</span>
-                    <span class="skill-badge">HTML5 / CSS3</span>
-                    <span class="skill-badge">JavaScript</span>
-                    <span class="skill-badge">Python</span>
-                    <span class="skill-badge">MySQL</span>
-                    <span class="skill-badge">PostgreSQL</span>
-                    <span class="skill-badge">Technical Troubleshooting</span>
-                    <span class="skill-badge">Problem Solving</span>
-                    <span class="skill-badge">Speed Typing</span>
-                    <span class="skill-badge">Excel</span>
-                    <span class="skill-badge">Word doc</span>
-                    <span class="skill-badge">Cursor</span>
-                    <span class="skill-badge">Antigravity</span>
-                    <span class="skill-badge">Visual Studio</span>
-                    <span class="skill-badge">Data Analytics</span>
+    <main>
+        <!-- About & Roles Section -->
+        <section class="section about" id="about">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="section-tag">01 // PROFILE &amp; ROLES</span>
+                    <h2 class="section-title">About <span class="text-yellow">Me</span></h2>
+                    <p class="section-subtitle">
+                        Developer, analyst, and technical educator turning complex problems into clean software and visual insights.
+                    </p>
+                </div>
 
+                <div class="about-lead card-3d shape-chamfer-diag reveal-item" data-tilt-intensity="5">
+                    <div class="card-3d-backplate plate-blue"></div>
+                    <div class="card-3d-surface about-lead-surface">
+                        <div class="card-3d-glare"></div>
+                        <p>
+                            I am <strong>Mohammed Rayees C</strong>, a versatile <strong>Python Fullstack Developer</strong>,
+                            <strong>Data Analyst</strong>, and <strong>Freelance Web Developer</strong>. From architecting
+                            backend APIs with Django and Node.js to extracting patterns with Pandas, NumPy, and Power BI,
+                            I focus on building reliable, high-impact digital products—while mentoring the next wave of
+                            developers and analysts as technical faculty.
+                        </p>
+                    </div>
+                </div>
 
+                <!-- 3D Shaped Role Cards -->
+                <div class="roles-grid">
+                    <article class="card-3d role-card shape-chamfer-tr reveal-item" data-tilt-intensity="9" style="--delay: 80ms;">
+                        <div class="card-3d-backplate plate-blue"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="card-3d-icon icon-blue animated-icon-float">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <span class="card-index">ROLE 01</span>
+                            <h3>Python Fullstack Developer</h3>
+                            <p>Designing scalable backends, REST APIs, and responsive frontends with Python, Django, Node.js, and React.</p>
+                        </div>
+                    </article>
+
+                    <article class="card-3d role-card shape-chamfer-bl reveal-item" data-tilt-intensity="9" style="--delay: 160ms;">
+                        <div class="card-3d-backplate plate-yellow"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="card-3d-icon icon-yellow animated-icon-float">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                            </div>
+                            <span class="card-index">ROLE 02</span>
+                            <h3>Data Analyst</h3>
+                            <p>Cleaning, modeling, and visualizing datasets using NumPy, Pandas, Matplotlib, Streamlit, Excel, and Power BI.</p>
+                        </div>
+                    </article>
+
+                    <article class="card-3d role-card shape-chamfer-diag reveal-item" data-tilt-intensity="9" style="--delay: 240ms;">
+                        <div class="card-3d-backplate plate-blue"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="card-3d-icon icon-blue animated-icon-float">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            </div>
+                            <span class="card-index">ROLE 03</span>
+                            <h3>Freelance Web Developer</h3>
+                            <p>Delivering custom, SEO-ready business websites and interactive web apps tailored to client goals.</p>
+                        </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section class="projects" id="projects">
-        <div class="section-title reveal">
-            <h2>Featured Projects</h2>
-            <div class="underline"></div>
-        </div>
-        <div class="project-grid">
-            <!-- Project 1 -->
-            <div class="project-card glass-panel reveal">
-                <div class="project-info">
-                    <span class="project-category">Freelance Live Project</span>
-                    <h3 class="project-title">Building Construction Company Web App</h3>
-                    <p class="project-desc">A fully responsive 5-page static website for a construction company, integrated with built-in SEO to maximize reach.</p>
-                    <ul class="tech-stack">
-                        <li>Tailwind CSS</li>
-                        <li>EmailJS API</li>
-                        <li>HTML5/JS</li>
-                        <li>SEO Optimization</li>
-                    </ul>
+        <!-- Experience Section -->
+        <section class="section experience" id="experience">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="section-tag">02 // CAREER TIMELINE</span>
+                    <h2 class="section-title">Work <span class="text-blue">Experience</span></h2>
+                    <p class="section-subtitle">
+                        Industry instruction and hands-on mentorship across Python Fullstack Engineering and Data Analytics.
+                    </p>
+                </div>
+
+                <div class="timeline-wrapper">
+                    <div class="timeline-rail" aria-hidden="true">
+                        <div class="timeline-rail-fill" id="timeline-rail-fill"></div>
+                    </div>
+
+                    <!-- Experience 1: Blitz Academy -->
+                    <div class="timeline-item reveal-item">
+                        <div class="timeline-node node-yellow">
+                            <span class="node-core"></span>
+                        </div>
+                        <article class="card-3d exp-card shape-chamfer-tr" data-tilt-intensity="7">
+                            <div class="card-3d-backplate plate-yellow"></div>
+                            <div class="card-3d-surface">
+                                <div class="card-3d-glare"></div>
+                                <div class="exp-header">
+                                    <div>
+                                        <span class="exp-badge badge-live">Jul 2026 – Present</span>
+                                        <h3 class="exp-company">Blitz Academy</h3>
+                                        <p class="exp-role">Data Analyst Faculty</p>
+                                    </div>
+                                    <div class="exp-mark mark-yellow">DATA &amp; BI</div>
+                                </div>
+                                <p class="exp-summary">
+                                    Leading practical Data Analytics training programs—mentoring students in data wrangling,
+                                    exploratory analysis, statistical reporting, and interactive business intelligence dashboards.
+                                </p>
+                                <ul class="exp-tags">
+                                    <li>Python</li>
+                                    <li>NumPy &amp; Pandas</li>
+                                    <li>Matplotlib</li>
+                                    <li>Excel</li>
+                                    <li>Power BI</li>
+                                    <li>Streamlit</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Experience 2: Avodha Edutech -->
+                    <div class="timeline-item reveal-item" style="--delay: 140ms;">
+                        <div class="timeline-node node-blue">
+                            <span class="node-core"></span>
+                        </div>
+                        <article class="card-3d exp-card shape-chamfer-bl" data-tilt-intensity="7">
+                            <div class="card-3d-backplate plate-blue"></div>
+                            <div class="card-3d-surface">
+                                <div class="card-3d-glare"></div>
+                                <div class="exp-header">
+                                    <div>
+                                        <span class="exp-badge badge-past">Sep 2025 – Jul 2026</span>
+                                        <h3 class="exp-company">Avodha Edutech</h3>
+                                        <p class="exp-role">Python Fullstack Faculty</p>
+                                    </div>
+                                    <div class="exp-mark mark-blue">FULLSTACK</div>
+                                </div>
+                                <p class="exp-summary">
+                                    Instructed and mentored aspiring developers in end-to-end web development—covering frontend
+                                    foundations, Python programming, Django backend architecture, database design, and live project deployment.
+                                </p>
+                                <ul class="exp-tags">
+                                    <li>Python</li>
+                                    <li>Django</li>
+                                    <li>HTML &amp; CSS</li>
+                                    <li>JavaScript</li>
+                                    <li>React</li>
+                                    <li>SQL Databases</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
-            <div class="project-card glass-panel reveal">
-                <div class="project-info">
-                    <span class="project-category">Machine Learning</span>
-                    <h3 class="project-title">Stock prediction Protal</h3>
-                    <p class="project-desc">A full-stack stock prediction portal built with React and Django,
-    using machine learning to analyze historical stock data and predict
-    future stock prices with interactive charts and technical indicators.</p>
-                    <ul class="tech-stack">
-                        <li>Python</li>
-    <li>Django</li>
-    <li>React.js</li>
-    <li>Machine Learning</li>
-    <li>XGBoost</li>
-    <li>Pandas</li>
-    <li>NumPy</li>
-    <li>Alpha Vantage API</li>
-    <li>REST API</li>
-    <li>JWT Authentication</li>
-    <li>Recharts</li>
-                    </ul>
+        </section>
+
+        <!-- Skills Section with Animated Tech Icons -->
+        <section class="section skills" id="skills">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="section-tag">03 // TECHNICAL ARSENAL</span>
+                    <h2 class="section-title">Skills &amp; <span class="text-yellow">Tools</span></h2>
+                    <p class="section-subtitle">
+                        A balanced toolkit uniting full-stack web engineering with Python-powered data analytics and BI.
+                    </p>
+                </div>
+
+                <!-- Skill Filter Tabs -->
+                <div class="filter-bar reveal-item" role="tablist" aria-label="Filter skills by category">
+                    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Skills (13)</button>
+                    <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Web &amp; Fullstack</button>
+                    <button class="filter-btn" data-filter="data" role="tab" aria-selected="false">Data &amp; BI</button>
+                </div>
+
+                <!-- 3D Shaped Animated Icon Skill Cards Grid -->
+                <div class="skills-3d-grid" id="skills-grid">
+                    <!-- HTML -->
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11">
+                        <div class="card-3d-backplate plate-blue"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="skill-icon-wrap icon-float">
+                                <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <path d="M11 8h42l-4 42-17 6-17-6L11 8z" fill="rgba(0,168,255,0.16)" stroke="#00a8ff" stroke-width="2.5"/>
+                                    <path d="M21 21h22l-1 6H27l1 6h13l-2 11-7 2-7-2-1-5" stroke="#facc15" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h3>HTML</h3>
+                            <span class="skill-cat">Semantic Web Markup</span>
+                        </div>
+                    </div>
+
+                    <!-- CSS -->
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11">
+                        <div class="card-3d-backplate plate-blue"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="skill-icon-wrap icon-float">
+                                <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <path d="M11 8h42l-4 42-17 6-17-6L11 8z" fill="rgba(37,99,235,0.22)" stroke="#38bdf8" stroke-width="2.5"/>
+                                    <path d="M21 21h22l-3 12H25l-.5 4 7.5 3 7.5-3 1-4" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h3>CSS</h3>
+                            <span class="skill-cat">3D &amp; Responsive UI</span>
+                        </div>
+                    </div>
+
+                    <!-- JavaScript -->
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11">
+                        <div class="card-3d-backplate plate-yellow"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="skill-icon-wrap icon-pulse">
+                                <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <rect x="10" y="10" width="44" height="44" rx="6" fill="rgba(250,204,21,0.18)" stroke="#facc15" stroke-width="2.5"/>
+                                    <path d="M28 24v16c0 4-2 6-6 6-2 0-3.5-.8-4.5-2" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M46 27c-1-2-3-3-5.5-3-3.2 0-5.5 1.8-5.5 4.4 0 3 2.5 4.1 6 5.2 3.2 1 5.5 2.2 5.5 5.2 0 3.2-2.6 5.2-6.5 5.2-3.4 0-5.8-1.4-7-3.6" stroke="#00a8ff" stroke-width="2.8" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3>JavaScript</h3>
+                            <span class="skill-cat">Interactive Logic</span>
+                        </div>
+                    </div>
+
+                    <!-- Python (Animated Dual-Snake Icon) -->
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack data" data-tilt-intensity="11">
+                        <div class="card-3d-backplate plate-yellow"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="skill-icon-wrap icon-float">
+                                <svg class="skill-svg python-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <path d="M31.8 10c-9.4 0-8.8 4.1-8.8 4.1v4.3h9v1.3H19.4S13 19 13 28.5s5.6 9.1 5.6 9.1h3.3v-4.4s-.2-5.6 5.5-5.6h9.4s5.3.1 5.3-5.1v-8.5S42.9 10 31.8 10zm-5.1 2.9a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z" fill="#38bdf8"/>
+                                    <path d="M32.2 54c9.4 0 8.8-4.1 8.8-4.1v-4.3h-9v-1.3h12.6S51 45 51 35.5s-5.6-9.1-5.6-9.1h-3.3v4.4s.2 5.6-5.5 5.6h-9.4s-5.3-.1-5.3 5.1V50s-.8 4 10.3 4zm5.1-2.9a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z" fill="#facc15"/>
+                                </svg>
+                            </div>
+                            <h3>Python</h3>
+                            <span class="skill-cat">Backend &amp; Data Core</span>
+                        </div>
+                    </div>
+
+                    <!-- Node.js -->
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11">
+                        <div class="card-3d-backplate plate-blue"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="skill-icon-wrap icon-float">
+                                <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <polygon points="32,8 53,20 53,44 32,56 11,44 11,20" fill="rgba(0,168,255,0.14)" stroke="#00a8ff" stroke-width="2.5"/>
+                                    <path d="M24 39V25l16 14V25" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h3>Node.js</h3>
+                            <span class="skill-cat">Server Runtime</span>
+                        </div>
+                    </div>
+
+                    <!-- Django -->
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11">
+                        <div class="card-3d-backplate plate-blue"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="skill-icon-wrap icon-pulse">
+                                <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <rect x="10" y="10" width="44" height="44" rx="10" fill="rgba(37,99,235,0.22)" stroke="#38bdf8" stroke-width="2.5"/>
+                                    <path d="M29 19v20c-3 1.2-7.5 1-9.5-1.2-2.2-2.4-2-7 .5-9.2 2-1.8 5.2-2 9-1.1" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M39 27v13c0 4.5-2 7-6 8.2" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+                                    <circle cx="39" cy="21" r="2.2" fill="#facc15"/>
+                                </svg>
+                            </div>
+                            <h3>Django</h3>
+                            <span class="skill-cat">Python Web Framework</span>
+                        </div>
+                    </div>
+
+                    <!-- React (Spinning Atom Orbit Icon) -->
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11">
+                        <div class="card-3d-backplate plate-blue"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="skill-icon-wrap">
+                                <svg class="skill-svg react-spin" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <circle cx="32" cy="32" r="4.5" fill="#facc15"/>
+                                    <ellipse cx="32" cy="32" rx="23" ry="9" stroke="#00a8ff" stroke-width="2.3"/>
+                                    <ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(60 32 32)" stroke="#38bdf8" stroke-width="2.3"/>
+                                    <ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(120 32 32)" stroke="#facc15" stroke-width="2.3" stroke-opacity="0.85"/>
+                                </svg>
+                            </div>
+                            <h3>React</h3>
+                            <span class="skill-cat">Component UI Library</span>
+                        </div>
+                    </div>
+
+                    <!-- Streamlit -->
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data fullstack" data-tilt-intensity="11">
+                        <div class="card-3d-backplate plate-yellow"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="skill-icon-wrap icon-float">
+                                <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <path d="M10 38l11-18 11 10 11-10 11 18-22 12-22-12z" fill="rgba(250,204,21,0.16)" stroke="#facc15" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <path d="M21 20l11 30 11-30" stroke="#00a8ff" stroke-width="2.3" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h3>Streamlit</h3>
+                            <span class="skill-cat">Interactive Data Apps</span>
+                        </div>
+                    </div>
+
+                    <!-- NumPy -->
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11">
+                        <div class="card-3d-backplate plate-blue"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="skill-icon-wrap icon-float">
+                                <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <polygon points="32,9 53,21 32,33 11,21" fill="rgba(0,168,255,0.22)" stroke="#38bdf8" stroke-width="2.3"/>
+                                    <polygon points="11,21 32,33 32,55 11,43" fill="rgba(37,99,235,0.28)" stroke="#00a8ff" stroke-width="2.3"/>
+                                    <polygon points="53,21 32,33 32,55 53,43" fill="rgba(250,204,21,0.16)" stroke="#facc15" stroke-width="2.3"/>
+                                </svg>
+                            </div>
+                            <h3>NumPy</h3>
+                            <span class="skill-cat">Array &amp; Math Engine</span>
+                        </div>
+                    </div>
+
+                    <!-- Pandas -->
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11">
+                        <div class="card-3d-backplate plate-yellow"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="skill-icon-wrap icon-pulse">
+                                <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <rect x="18" y="12" width="6" height="16" rx="2" fill="#38bdf8"/>
+                                    <rect x="18" y="34" width="6" height="18" rx="2" fill="#38bdf8"/>
+                                    <rect x="29" y="18" width="6" height="28" rx="2" fill="#facc15"/>
+                                    <rect x="40" y="12" width="6" height="18" rx="2" fill="#00a8ff"/>
+                                    <rect x="40" y="36" width="6" height="16" rx="2" fill="#00a8ff"/>
+                                </svg>
+                            </div>
+                            <h3>Pandas</h3>
+                            <span class="skill-cat">DataFrame Analytics</span>
+                        </div>
+                    </div>
+
+                    <!-- Matplotlib -->
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11">
+                        <div class="card-3d-backplate plate-blue"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="skill-icon-wrap icon-float">
+                                <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <circle cx="32" cy="32" r="21" fill="rgba(0,168,255,0.12)" stroke="#38bdf8" stroke-width="2.2"/>
+                                    <path d="M32 32V11a21 21 0 0 1 18 10L32 32z" fill="rgba(250,204,21,0.35)" stroke="#facc15" stroke-width="2"/>
+                                    <path d="M16 42l9-10 7 5 14-14" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h3>Matplotlib</h3>
+                            <span class="skill-cat">Data Visualization</span>
+                        </div>
+                    </div>
+
+                    <!-- Excel -->
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11">
+                        <div class="card-3d-backplate plate-yellow"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="skill-icon-wrap icon-pulse">
+                                <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <rect x="11" y="12" width="42" height="40" rx="5" fill="rgba(0,168,255,0.14)" stroke="#38bdf8" stroke-width="2.3"/>
+                                    <path d="M25 12v40M11 25h42M11 38h42" stroke="rgba(148,163,184,0.35)" stroke-width="1.8"/>
+                                    <path d="M32 23l12 18M44 23L32 41" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3>Excel</h3>
+                            <span class="skill-cat">Spreadsheet Modeling</span>
+                        </div>
+                    </div>
+
+                    <!-- Power BI -->
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11">
+                        <div class="card-3d-backplate plate-yellow"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="skill-icon-wrap">
+                                <svg class="skill-svg pbi-bars" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <rect class="bar-1" x="14" y="34" width="9" height="18" rx="2.5" fill="#00a8ff"/>
+                                    <rect class="bar-2" x="27.5" y="23" width="9" height="29" rx="2.5" fill="#facc15"/>
+                                    <rect class="bar-3" x="41" y="12" width="9" height="40" rx="2.5" fill="#ffd60a"/>
+                                </svg>
+                            </div>
+                            <h3>Power BI</h3>
+                            <span class="skill-cat">Business Intelligence</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supporting Ecosystem Strip -->
+                <div class="supporting-skills reveal-item">
+                    <span class="supporting-label">Also Experienced With:</span>
+                    <div class="supporting-pills">
+                        <span>Django REST Framework</span>
+                        <span>PostgreSQL</span>
+                        <span>MySQL</span>
+                        <span>Tailwind CSS</span>
+                        <span>Flutter &amp; Dart</span>
+                        <span>REST APIs</span>
+                        <span>SEO Optimization</span>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Project 2 -->
-            <div class="project-card glass-panel reveal" style="transition-delay: 200ms;">
-                <div class="project-info">
-                    <span class="project-category">Web Application</span>
-                    <h3 class="project-title">Django E-Commerce Platform</h3>
-                    <p class="project-desc">A comprehensive E-Commerce platform handling products, user authentication, and secure checkout flows using Python's Django framework.</p>
-                    <ul class="tech-stack">
-                        <li>Django (Python)</li>
-                        <li>Database</li>
-                        <li>Payment Gateway </li>
-                    </ul>
+        <!-- Projects Section -->
+        <section class="section projects" id="projects">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="section-tag">04 // SELECTED WORKS</span>
+                    <h2 class="section-title">Featured <span class="text-blue">Projects</span></h2>
+                    <p class="section-subtitle">
+                        Real-world platforms spanning cybersecurity labs, machine learning, freelance web apps, and full-stack systems.
+                    </p>
+                </div>
+
+                <!-- Highlighted Flagship Project: Cyber E-lab Platform -->
+                <article class="card-3d flagship-project shape-chamfer-diag reveal-item" data-tilt-intensity="6">
+                    <div class="card-3d-backplate plate-yellow"></div>
+                    <div class="card-3d-surface flagship-surface">
+                        <div class="card-3d-glare"></div>
+                        <div class="flagship-content">
+                            <div class="flagship-top-row">
+                                <span class="project-badge badge-yellow-glow">FLAGSHIP PROJECT // CYBERSECURITY &amp; EDTECH</span>
+                                <span class="project-num">01</span>
+                            </div>
+                            <h3 class="flagship-title">Cyber E-lab Platform</h3>
+                            <p class="flagship-desc">
+                                An interactive virtual cybersecurity and technical E-lab learning platform engineered for
+                                structured hands-on practice—featuring guided lab modules, simulated exercise workflows,
+                                learner progress tracking, and a responsive full-stack web architecture.
+                            </p>
+                            <ul class="tech-stack">
+                                <li>Python</li>
+                                <li>Django</li>
+                                <li>React</li>
+                                <li>JavaScript</li>
+                                <li>HTML5 / CSS3</li>
+                                <li>REST API</li>
+                            </ul>
+                        </div>
+                        <div class="flagship-3d-prism" aria-hidden="true">
+                            <div class="prism-ring ring-outer"></div>
+                            <div class="prism-ring ring-inner"></div>
+                            <div class="prism-core">
+                                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Other Projects Grid -->
+                <div class="project-grid">
+                    <article class="card-3d project-card shape-chamfer-tr reveal-item" data-tilt-intensity="8" style="--delay: 80ms;">
+                        <div class="card-3d-backplate plate-blue"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="project-top">
+                                <span class="project-category cat-blue">Machine Learning</span>
+                                <span class="project-num">02</span>
+                            </div>
+                            <h3 class="project-title">Stock Prediction Portal</h3>
+                            <p class="project-desc">
+                                Full-stack stock prediction portal built with React and Django, leveraging XGBoost, Pandas,
+                                NumPy, and Alpha Vantage API to analyze historical market data with interactive charts and technical indicators.
+                            </p>
+                            <ul class="tech-stack">
+                                <li>Python</li>
+                                <li>Django</li>
+                                <li>React</li>
+                                <li>XGBoost</li>
+                                <li>Pandas &amp; NumPy</li>
+                                <li>JWT Auth</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="card-3d project-card shape-chamfer-bl reveal-item" data-tilt-intensity="8" style="--delay: 160ms;">
+                        <div class="card-3d-backplate plate-yellow"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="project-top">
+                                <span class="project-category cat-yellow">Freelance Live Project</span>
+                                <span class="project-num">03</span>
+                            </div>
+                            <h3 class="project-title">Building Construction Company Web App</h3>
+                            <p class="project-desc">
+                                A responsive 5-page production website for a construction business, built with modern UI,
+                                built-in SEO optimization to maximize search visibility, and EmailJS inquiry integration.
+                            </p>
+                            <ul class="tech-stack">
+                                <li>HTML5 / CSS3</li>
+                                <li>JavaScript</li>
+                                <li>Tailwind CSS</li>
+                                <li>EmailJS API</li>
+                                <li>SEO</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="card-3d project-card shape-chamfer-diag reveal-item" data-tilt-intensity="8" style="--delay: 240ms;">
+                        <div class="card-3d-backplate plate-blue"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="project-top">
+                                <span class="project-category cat-blue">EdTech Web Application</span>
+                                <span class="project-num">04</span>
+                            </div>
+                            <h3 class="project-title">MCQ Bunker</h3>
+                            <p class="project-desc">
+                                Built for medical coding students preparing for the CPC exam, featuring an administrative
+                                Django DRF + PostgreSQL backend dashboard and an interactive React student test interface.
+                            </p>
+                            <ul class="tech-stack">
+                                <li>React</li>
+                                <li>Django DRF</li>
+                                <li>Python</li>
+                                <li>PostgreSQL</li>
+                                <li>Tailwind CSS</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="card-3d project-card shape-chamfer-tr reveal-item" data-tilt-intensity="8" style="--delay: 320ms;">
+                        <div class="card-3d-backplate plate-yellow"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="project-top">
+                                <span class="project-category cat-yellow">Fullstack Web App</span>
+                                <span class="project-num">05</span>
+                            </div>
+                            <h3 class="project-title">Django E-Commerce Platform</h3>
+                            <p class="project-desc">
+                                Comprehensive e-commerce web application managing product catalogs, user authentication,
+                                cart state, and secure checkout workflows powered by Django.
+                            </p>
+                            <ul class="tech-stack">
+                                <li>Python</li>
+                                <li>Django</li>
+                                <li>Database</li>
+                                <li>Payment Gateway</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="card-3d project-card shape-chamfer-bl reveal-item" data-tilt-intensity="8" style="--delay: 400ms;">
+                        <div class="card-3d-backplate plate-blue"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <div class="project-top">
+                                <span class="project-category cat-blue">Mobile Application</span>
+                                <span class="project-num">06</span>
+                            </div>
+                            <h3 class="project-title">Vehicle Assistance Tracking System</h3>
+                            <p class="project-desc">
+                                Cross-platform mobile app locating nearby vehicle service centers within a 10km radius for
+                                fast roadside assistance and real-time location tracking.
+                            </p>
+                            <ul class="tech-stack">
+                                <li>Flutter</li>
+                                <li>Dart</li>
+                                <li>Geolocation</li>
+                                <li>Maps API</li>
+                            </ul>
+                        </div>
+                    </article>
                 </div>
             </div>
+        </section>
 
-            <!-- Project 3 -->
-            <div class="project-card glass-panel reveal" style="transition-delay: 400ms;">
-                <div class="project-info">
-                    <span class="project-category">Mobile Application</span>
-                    <h3 class="project-title">Vehicle Assistance Tracking System</h3>
-                    <p class="project-desc">A mobile app that views and locates service centers within a 10km radius. Designed for quick roadside assistance and real-time tracking.</p>
-                    <ul class="tech-stack">
-                        <li>Flutter</li>
-                        <li>Dart</li>
-                        <li>Geolocation</li>
-                        <li>Maps API</li>
-                    </ul>
+        <!-- Contact Section -->
+        <section class="section contact" id="contact">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <span class="section-tag">05 // LET'S CONNECT</span>
+                    <h2 class="section-title">Get In <span class="text-yellow">Touch</span></h2>
+                    <p class="section-subtitle">
+                        Have a web project, data analytics requirement, or training inquiry? Send a message directly via EmailJS.
+                    </p>
+                </div>
+
+                <div class="contact-layout">
+                    <!-- Left 3D Info Card -->
+                    <aside class="card-3d contact-info-card shape-chamfer-bl reveal-item" data-tilt-intensity="6">
+                        <div class="card-3d-backplate plate-blue"></div>
+                        <div class="card-3d-surface contact-info-surface">
+                            <div class="card-3d-glare"></div>
+                            <span class="card-index">DIRECT CHANNEL</span>
+                            <h3>Let's Build Something Impactful</h3>
+                            <p>
+                                Whether you need a custom full-stack platform, interactive Power BI / Python analytics,
+                                or a fast freelance website, I'd love to hear about your goals.
+                            </p>
+                            <div class="contact-highlights">
+                                <div class="highlight-item">
+                                    <span class="highlight-dot dot-blue"></span>
+                                    <div>
+                                        <strong>Python Fullstack Development</strong>
+                                        <span>Django, Node.js, React, REST APIs</span>
+                                    </div>
+                                </div>
+                                <div class="highlight-item">
+                                    <span class="highlight-dot dot-yellow"></span>
+                                    <div>
+                                        <strong>Data Analytics &amp; BI</strong>
+                                        <span>Pandas, NumPy, Matplotlib, Excel, Power BI</span>
+                                    </div>
+                                </div>
+                                <div class="highlight-item">
+                                    <span class="highlight-dot dot-blue"></span>
+                                    <div>
+                                        <strong>Freelance Web Development</strong>
+                                        <span>Responsive, SEO-focused sites &amp; web apps</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Right 3D Contact Form Card (Same EmailJS API) -->
+                    <div class="card-3d contact-form-card shape-chamfer-tr reveal-item" data-tilt-intensity="5" style="--delay: 120ms;">
+                        <div class="card-3d-backplate plate-yellow"></div>
+                        <div class="card-3d-surface">
+                            <div class="card-3d-glare"></div>
+                            <form id="contact-form">
+                                <div class="input-group">
+                                    <label for="name">Your Name</label>
+                                    <input type="text" id="name" name="user_name" required placeholder="Enter your name">
+                                </div>
+                                <div class="input-group">
+                                    <label for="email">Your Email</label>
+                                    <input type="email" id="email" name="user_email" required placeholder="Enter your email address">
+                                </div>
+                                <div class="input-group">
+                                    <label for="message">Message</label>
+                                    <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project or inquiry..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-yellow submit-btn" id="submit-button">
+                                    <span id="button-text">Send Message</span>
+                                    <span id="button-loader" class="hidden">Sending...</span>
+                                </button>
+                                <div id="form-message" class="hidden" role="status" aria-live="polite"></div>
+                            </form>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="project-card glass-panel reveal" style="transition-delay: 400ms;">
-                <div class="project-info">
-                    <span class="project-category">Web Application</span>
-                    <h3 class="project-title">MCQ Bunker</h3>
-                    <p class="project-desc">This Project Made for the medical codeing students prepare the CPC exam, implement the backend dashbord and frentend student interface</p>
-                    <ul class="tech-stack">
-                        <li>React</li>
-                        <li>Django DRF</li>
-                        <li>Python</li>
-                        <li>Tailwind CSS</li>
-                        <li>Postgress</li>
-
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="section-title reveal">
-            <h2>Get In Touch</h2>
-            <div class="underline"></div>
-        </div>
-        <div class="contact-container reveal">
-            <p class="contact-text">Have an exciting project you need help with? I'm currently available for freelance opportunities.</p>
-            <!-- EmailJS Form -->
-            <form id="contact-form" class="glass-panel">
-                <div class="input-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="user_name" required placeholder="Enter Your Name">
-                </div>
-                <div class="input-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="user_email" required placeholder="Enter Your Email ">
-                </div>
-                <div class="input-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="5" required placeholder="How can I help you?"></textarea>
-                </div>
-                <button type="submit" class="btn primary-btn submit-btn" id="submit-button">
-                    <span id="button-text">Send Message</span>
-                    <span id="button-loader" class="hidden">Sending...</span>
-                </button>
-                <div id="form-message" class="hidden"></div>
-            </form>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Rayees. Built with Passion.</p>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="#home" class="logo">
+                <span class="logo-bracket">&lt;</span>Rayees<span class="logo-accent">.dev</span><span class="logo-bracket">/&gt;</span>
+            </a>
+            <p class="footer-copy">&copy; 2026 Mohammed Rayees C. Crafted in Blue, Yellow &amp; Black.</p>
+            <a href="#home" class="back-to-top" aria-label="Back to top">
+                <span>Top</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+            </a>
+        </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
