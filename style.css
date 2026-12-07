@@ -304,7 +304,7 @@ img {
 }
 
 /* ==========================================================================
-   BUTTONS
+   BUTTONS & SOCIAL PILLS
    ========================================================================== */
 .btn {
     display: inline-flex;
@@ -341,6 +341,46 @@ img {
 .btn-yellow:hover {
     background: var(--yellow-bright);
     transform: translateY(-3px);
+}
+
+.hero-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: rgba(9, 9, 21, 0.9);
+    border: 1px solid rgba(108, 89, 255, 0.45);
+    color: #e5e7eb;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.social-github:hover {
+    transform: translateY(-2px);
+    border-color: var(--blue-tint);
+    color: var(--text-white);
+    box-shadow: 0 6px 20px var(--blue-glow);
+}
+
+.social-linkedin {
+    border-color: rgba(202, 247, 2, 0.4);
+    color: var(--yellow-primary);
+}
+
+.social-linkedin:hover {
+    transform: translateY(-2px);
+    border-color: var(--yellow-primary);
+    box-shadow: 0 6px 20px var(--yellow-glow);
 }
 
 /* ==========================================================================
@@ -1020,7 +1060,7 @@ main {
 }
 
 /* ==========================================================================
-   SKILLS 3D GRID WITH ANIMATED TECH ICONS
+   SKILLS & TOOLS 3D GRID WITH ANIMATED ICONS
    ========================================================================== */
 .filter-bar {
     display: flex;
@@ -1142,7 +1182,7 @@ main {
 .skill-card:hover .pbi-bars .bar-3 { transform: scaleY(1.06); }
 
 .skill-card h3 {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     color: var(--text-white);
 }
 
@@ -1352,11 +1392,11 @@ main {
 }
 
 /* ==========================================================================
-   CONTACT SECTION (#2a0ced, #caf702, #000000 + EMAILJS)
+   CONTACT SECTION (#2a0ced, #caf702, #000000 + EMAILJS + SOCIALS)
    ========================================================================== */
 .contact-layout {
     display: grid;
-    grid-template-columns: 0.92fr 1.08fr;
+    grid-template-columns: 0.94fr 1.06fr;
     gap: 32px;
     align-items: stretch;
 }
@@ -1368,13 +1408,14 @@ main {
 
 .contact-info-surface > p {
     color: var(--text-muted);
-    margin-bottom: 28px;
+    margin-bottom: 24px;
 }
 
 .contact-highlights {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
+    margin-bottom: 22px;
 }
 
 .highlight-item {
@@ -1413,6 +1454,65 @@ main {
 .highlight-item span {
     font-size: 0.86rem;
     color: var(--text-muted);
+}
+
+.contact-socials {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: auto;
+}
+
+.contact-social-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(108, 89, 255, 0.45);
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-social-link .social-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.contact-social-link strong {
+    font-size: 0.86rem;
+    color: var(--text-white);
+}
+
+.contact-social-link.link-blue svg {
+    color: var(--blue-tint);
+    flex-shrink: 0;
+}
+
+.contact-social-link.link-yellow {
+    border-color: rgba(202, 247, 2, 0.45);
+}
+
+.contact-social-link.link-yellow svg {
+    color: var(--yellow-primary);
+    flex-shrink: 0;
+}
+
+.contact-social-link:hover {
+    transform: translateY(-2px);
+}
+
+.contact-social-link.link-blue:hover {
+    border-color: var(--blue-tint);
+    box-shadow: 0 6px 20px var(--blue-glow);
+}
+
+.contact-social-link.link-yellow:hover {
+    border-color: var(--yellow-primary);
+    box-shadow: 0 6px 20px var(--yellow-glow);
 }
 
 #contact-form {
@@ -1514,6 +1614,29 @@ main {
     font-size: 0.9rem;
 }
 
+.footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(108, 89, 255, 0.45);
+    color: #d5d0ff;
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-social:hover {
+    transform: translateY(-2px);
+    border-color: var(--yellow-primary);
+    color: var(--yellow-primary);
+}
+
 .back-to-top {
     display: inline-flex;
     align-items: center;
@@ -1547,7 +1670,8 @@ main {
     }
 
     .hero-role-tags,
-    .hero-buttons {
+    .hero-buttons,
+    .hero-socials {
         justify-content: center;
     }
 
@@ -1607,6 +1731,10 @@ main {
 
     .exp-header {
         flex-direction: column;
+    }
+
+    .contact-socials {
+        grid-template-columns: 1fr;
     }
 
     .hero-floating-badge,

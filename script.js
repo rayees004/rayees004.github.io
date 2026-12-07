@@ -27,7 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(window.innerWidth, window.innerHeight);
 
-        // #2a0ced (Blue) & #caf702 (Yellow) Particle Starfield
         const particleCount = 460;
         const positions = new Float32Array(particleCount * 3);
         const colors = new Float32Array(particleCount * 3);
@@ -59,7 +58,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const particles = new THREE.Points(particleGeo, particleMat);
         scene.add(particles);
 
-        // Wireframe 3D Icosahedron (#2a0ced)
         const icoGeo = new THREE.IcosahedronGeometry(3.3, 1);
         const icoMat = new THREE.MeshBasicMaterial({
             color: 0x2a0ced,
@@ -71,7 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
         icosahedron.position.set(6.4, 1.4, -2);
         scene.add(icosahedron);
 
-        // Wireframe 3D Torus Ring (#caf702)
         const torusGeo = new THREE.TorusGeometry(2.4, 0.42, 12, 36);
         const torusMat = new THREE.MeshBasicMaterial({
             color: 0xcaf702,
@@ -115,7 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
             torus.rotation.y = animTime * 0.42 - scrollAngle * 0.85;
             torus.position.y = -2.0 + scrollRatio * 2.6;
 
-            // Smooth 3D fly-through zoom on scroll
             const targetZ = 14 - scrollRatio * 4.5;
             camera.position.z += (targetZ - camera.position.z) * 0.06;
             camera.position.x += (targetMouseX - camera.position.x) * 0.05;
@@ -260,13 +256,11 @@ document.addEventListener('DOMContentLoaded', () => {
             navbar.classList.toggle('scrolled', scrollY > 40);
         }
 
-        // Hero 3D parallax glide on scroll
         if (heroStage && !prefersReducedMotion) {
             const heroShift = Math.min(70, scrollY * 0.14);
             heroStage.style.transform = `translate3d(0, ${heroShift.toFixed(1)}px, 0)`;
         }
 
-        // Scroll-driven subtle 3D wave tilt on cards passing through viewport
         if (!prefersReducedMotion) {
             const viewCenter = winH / 2;
             scrollTiltCards.forEach(card => {
@@ -283,7 +277,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Timeline vertical glow fill & active milestone nodes
         if (timelineWrapper && timelineFill) {
             const rect = timelineWrapper.getBoundingClientRect();
             const viewportFocus = winH * 0.68;
@@ -297,7 +290,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Reveal any elements already scrolled into or past view
         document.querySelectorAll('.reveal-item.will-animate:not(.in-view)').forEach(el => {
             if (el.getBoundingClientRect().top < winH * 0.96) {
                 el.classList.add('in-view');
@@ -373,7 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       7. Skill Category Filtering
+       7. Skill & Tool Category Filtering
     ========================================== */
     const filterButtons = document.querySelectorAll('.filter-btn');
     const skillCards = document.querySelectorAll('#skills-grid .skill-card');
