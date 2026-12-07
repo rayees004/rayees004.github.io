@@ -27,12 +27,33 @@
     --border-blue: rgba(42, 12, 237, 0.6);
     --border-yellow: rgba(202, 247, 2, 0.55);
 
-    --font-display: 'Space Grotesk', sans-serif;
+    --font-display: 'Syne', 'Space Grotesk', sans-serif;
     --font-body: 'Outfit', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
     --nav-height: 78px;
     --container-max: 1200px;
+}
+
+/* Interactive Font Mode Presets */
+html[data-font="syne"] {
+    --font-display: 'Syne', 'Space Grotesk', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+}
+
+html[data-font="space"] {
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+}
+
+html[data-font="cyber"] {
+    --font-display: 'Orbitron', 'Space Grotesk', sans-serif;
+    --font-body: 'Space Grotesk', 'Outfit', sans-serif;
+}
+
+html[data-font="mono"] {
+    --font-display: 'JetBrains Mono', monospace;
+    --font-body: 'JetBrains Mono', monospace;
 }
 
 *,
@@ -104,6 +125,49 @@ img {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================================
+   INTERACTIVE KINETIC TYPOGRAPHY
+   ========================================================================== */
+.kinetic-heading {
+    cursor: default;
+}
+
+.k-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.k-char {
+    display: inline-block;
+    font-weight: 600;
+    transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        font-weight 0.2s ease,
+        color 0.2s ease,
+        text-shadow 0.22s ease;
+    will-change: transform;
+}
+
+.k-space {
+    display: inline-block;
+    width: 0.28em;
+}
+
+.highlight-gradient .k-char {
+    background: linear-gradient(118deg, #6c59ff 0%, #2a0ced 35%, #caf702 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-title.will-animate .k-char {
+    letter-spacing: 0.08em;
+}
+
+.section-title.in-view .k-char {
+    letter-spacing: -0.02em;
 }
 
 /* ==========================================================================
@@ -270,6 +334,42 @@ img {
     background: var(--yellow-bright);
     transform: translateY(-2px);
     box-shadow: 0 6px 22px var(--yellow-glow);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.font-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    background: rgba(42, 12, 237, 0.2);
+    border: 1px solid rgba(108, 89, 255, 0.6);
+    color: var(--text-white);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.font-toggle-btn .font-aa {
+    color: var(--yellow-primary);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.font-toggle-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--yellow-primary);
+    background: rgba(42, 12, 237, 0.35);
+    box-shadow: 0 4px 16px var(--blue-glow);
 }
 
 .hamburger {
@@ -532,9 +632,9 @@ img {
 
 .hero-grid {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.24fr 0.76fr;
     align-items: center;
-    gap: 54px;
+    gap: 40px;
 }
 
 .status-pill {
@@ -576,10 +676,17 @@ img {
 }
 
 .name {
-    font-size: clamp(2.5rem, 5.2vw, 4.3rem);
+    font-size: clamp(1.7rem, 2.9vw, 2.95rem);
     font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
     margin-bottom: 14px;
     color: var(--text-white);
+}
+
+html[data-font="cyber"] .name,
+html[data-font="mono"] .name {
+    font-size: clamp(1.5rem, 2.55vw, 2.55rem);
 }
 
 .role-line {
@@ -1657,11 +1764,21 @@ main {
 /* ==========================================================================
    RESPONSIVE DESIGN
    ========================================================================== */
+@media (max-width: 1024px) {
+    .nav-links {
+        gap: 20px;
+    }
+}
+
 @media (max-width: 992px) {
     .hero-grid {
         grid-template-columns: 1fr;
         gap: 48px;
         text-align: center;
+    }
+
+    .name {
+        font-size: clamp(1.65rem, 4.8vw, 2.8rem);
     }
 
     .hero-description {
@@ -1693,6 +1810,11 @@ main {
 }
 
 @media (max-width: 768px) {
+    .name {
+        white-space: normal;
+        font-size: clamp(1.65rem, 6.2vw, 2.4rem);
+    }
+
     .hamburger {
         display: block;
     }
@@ -1757,6 +1879,7 @@ main {
 
     .card-3d,
     .card-3d-backplate,
+    .k-char,
     .react-spin,
     .icon-float,
     .icon-pulse,

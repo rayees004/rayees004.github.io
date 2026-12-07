@@ -128,6 +128,151 @@ document.addEventListener('DOMContentLoaded', () => {
     initThreeScene();
 
     /* ==========================================
+       1B. Interactive Variable & Kinetic Font Engine
+    ========================================== */
+    function initInteractiveFonts() {
+        const fontModes = [
+            { id: 'syne', label: 'Syne' },
+            { id: 'space', label: 'Space' },
+            { id: 'cyber', label: 'Cyber' },
+            { id: 'mono', label: 'Mono' }
+        ];
+        const fontToggleBtn = document.getElementById('font-toggle-btn');
+        const fontModeLabel = document.getElementById('font-mode-label');
+        let currentFontIndex = 0;
+
+        function applyFontMode(index) {
+            const mode = fontModes[index % fontModes.length];
+            document.documentElement.setAttribute('data-font', mode.id);
+            if (fontModeLabel) {
+                fontModeLabel.textContent = mode.label;
+            }
+            try {
+                localStorage.setItem('rayees_font_mode', mode.id);
+            } catch (err) {
+                // Ignore storage errors in restricted environments
+            }
+        }
+
+        try {
+            const savedMode = localStorage.getItem('rayees_font_mode');
+            const foundIdx = fontModes.findIndex(m => m.id === savedMode);
+            if (foundIdx >= 0) {
+                currentFontIndex = foundIdx;
+            }
+        } catch (err) {
+            // Ignore storage errors
+        }
+        applyFontMode(currentFontIndex);
+
+        if (fontToggleBtn) {
+            fontToggleBtn.addEventListener('click', () => {
+                currentFontIndex = (currentFontIndex + 1) % fontModes.length;
+                applyFontMode(currentFontIndex);
+            });
+        }
+
+        // Split headings into kinetic interactive characters while preserving child spans
+        const kineticHeadings = document.querySelectorAll('.name, .section-title');
+        const isFine = window.matchMedia('(pointer: fine)').matches;
+
+        function splitTextNodeIntoChars(node) {
+            const text = node.nodeValue;
+            if (!text || !text.trim()) return null;
+            const frag = document.createDocumentFragment();
+            const parts = text.split(/( +)/);
+            parts.forEach(part => {
+                if (!part) return;
+                if (/^ +$/.test(part)) {
+                    const space = document.createElement('span');
+                    space.className = 'k-space';
+                    space.setAttribute('aria-hidden', 'true');
+                    space.innerHTML = '&nbsp;';
+                    frag.appendChild(space);
+                } else {
+                    const wordSpan = document.createElement('span');
+                    wordSpan.className = 'k-word';
+                    wordSpan.setAttribute('aria-hidden', 'true');
+                    for (const ch of part) {
+                        const span = document.createElement('span');
+                        span.className = 'k-char';
+                        span.setAttribute('aria-hidden', 'true');
+                        span.textContent = ch;
+                        wordSpan.appendChild(span);
+                    }
+                    frag.appendChild(wordSpan);
+                }
+            });
+            return frag;
+        }
+
+        kineticHeadings.forEach(heading => {
+            const plainText = heading.textContent.replace(/\s+/g, ' ').trim();
+            heading.setAttribute('aria-label', plainText);
+            heading.classList.add('kinetic-heading');
+
+            const children = Array.from(heading.childNodes);
+            children.forEach(child => {
+                if (child.nodeType === Node.TEXT_NODE) {
+                    const frag = splitTextNodeIntoChars(child);
+                    if (frag) heading.replaceChild(frag, child);
+                } else if (child.nodeType === Node.ELEMENT_NODE) {
+                    const subChildren = Array.from(child.childNodes);
+                    subChildren.forEach(sub => {
+                        if (sub.nodeType === Node.TEXT_NODE) {
+                            const frag = splitTextNodeIntoChars(sub);
+                            if (frag) child.replaceChild(frag, sub);
+                        }
+                    });
+                }
+            });
+
+            if (isFine && !prefersReducedMotion) {
+                const chars = heading.querySelectorAll('.k-char');
+
+                heading.addEventListener('mousemove', e => {
+                    const mx = e.clientX;
+                    const my = e.clientY;
+                    const radius = 135;
+
+                    chars.forEach(char => {
+                        const rect = char.getBoundingClientRect();
+                        const cx = rect.left + rect.width / 2;
+                        const cy = rect.top + rect.height / 2;
+                        const dist = Math.hypot(mx - cx, my - cy);
+
+                        if (dist < radius) {
+                            const intensity = 1 - dist / radius;
+                            const weight = Math.round(550 + intensity * 250);
+                            const lift = -(intensity * 8).toFixed(1);
+                            const scale = (1 + intensity * 0.16).toFixed(3);
+                            char.style.fontWeight = String(weight);
+                            char.style.transform = `translateY(${lift}px) scale(${scale})`;
+                            if (!char.closest('.highlight-gradient')) {
+                                char.style.textShadow = `0 0 ${Math.round(intensity * 18)}px rgba(202, 247, 2, 0.75)`;
+                            }
+                        } else {
+                            char.style.fontWeight = '';
+                            char.style.transform = '';
+                            char.style.textShadow = '';
+                        }
+                    });
+                });
+
+                heading.addEventListener('mouseleave', () => {
+                    chars.forEach(char => {
+                        char.style.fontWeight = '';
+                        char.style.transform = '';
+                        char.style.textShadow = '';
+                    });
+                });
+            }
+        });
+    }
+
+    initInteractiveFonts();
+
+    /* ==========================================
        2. Mobile Navigation & Active Links
     ========================================== */
     const hamburger = document.getElementById('hamburger');

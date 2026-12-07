@@ -21,13 +21,13 @@
     <meta name="description" content="Portfolio of Mohammed Rayees C — Python Fullstack Developer, Data Analyst, and Freelance Web Developer specializing in Python, Django, React, Node.js, Streamlit, Power BI, and AI-powered web solutions.">
     <meta name="google-site-verification" content="T1rYZ6xzWLF4RsjvLK2C9Ai8_BaW6E3okeG7Qdef2ac">
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Variable & Interactive Display Fonts) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..800&family=Orbitron:wght@500;700;900&family=Outfit:wght@300..800&family=Space+Grotesk:wght@400..700&family=Syne:wght@400..800&display=swap" rel="stylesheet">
 
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=7">
     <link rel="shortcut icon" href="images/mypicture.png" type="image/x-icon">
 
     <!-- Three.js for 3D WebGL Scroll Background -->
@@ -35,7 +35,7 @@
     <!-- EmailJS API -->
     <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <!-- Portfolio Logic -->
-    <script defer src="script.js?v=5"></script>
+    <script defer src="script.js?v=7"></script>
 </head>
 <body>
     <!-- Top Scroll Progress Bar -->
@@ -63,11 +63,17 @@
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact" class="nav-cta">Contact</a></li>
             </ul>
-            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span class="line"></span>
-                <span class="line"></span>
-                <span class="line"></span>
-            </button>
+            <div class="nav-controls">
+                <button class="font-toggle-btn" id="font-toggle-btn" type="button" title="Switch interactive typography style" aria-label="Switch typography font style">
+                    <span class="font-aa">Aa</span>
+                    <span id="font-mode-label">Syne</span>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                </button>
+            </div>
         </div>
     </nav>
 
