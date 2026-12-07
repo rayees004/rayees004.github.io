@@ -28,7 +28,8 @@
     --border-yellow: rgba(202, 247, 2, 0.55);
 
     --font-display: 'Syne', 'Space Grotesk', sans-serif;
-    --font-body: 'Outfit', sans-serif;
+    --font-script: 'Caveat', cursive;
+    --font-body: 'Patrick Hand', 'Outfit', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
     --nav-height: 78px;
@@ -36,23 +37,27 @@
 }
 
 /* Interactive Font Mode Presets */
-html[data-font="syne"] {
+html[data-font="hand"] {
     --font-display: 'Syne', 'Space Grotesk', sans-serif;
-    --font-body: 'Outfit', sans-serif;
+    --font-script: 'Caveat', cursive;
+    --font-body: 'Patrick Hand', 'Outfit', sans-serif;
 }
 
-html[data-font="space"] {
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-body: 'Outfit', sans-serif;
+html[data-font="script"] {
+    --font-display: 'Caveat', cursive;
+    --font-script: 'Caveat', cursive;
+    --font-body: 'Patrick Hand', 'Outfit', sans-serif;
 }
 
 html[data-font="cyber"] {
     --font-display: 'Orbitron', 'Space Grotesk', sans-serif;
+    --font-script: 'Caveat', cursive;
     --font-body: 'Space Grotesk', 'Outfit', sans-serif;
 }
 
 html[data-font="mono"] {
     --font-display: 'JetBrains Mono', monospace;
+    --font-script: 'Caveat', cursive;
     --font-body: 'JetBrains Mono', monospace;
 }
 
@@ -69,6 +74,7 @@ html {
     background-color: var(--bg-black);
     color: var(--text-white);
     font-family: var(--font-body);
+    font-size: 17px;
     overflow-x: hidden;
 }
 
@@ -160,6 +166,26 @@ img {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+
+/* Handwritten Text Accents */
+.greeting,
+.typewriter,
+.section-tag,
+.card-index,
+.supporting-label,
+.badge-label {
+    font-family: var(--font-script);
+    letter-spacing: 0.02em;
+}
+
+.section-tag {
+    font-size: 1.28rem !important;
+    text-transform: none !important;
+}
+
+.card-index {
+    font-size: 1.18rem !important;
 }
 
 .section-title.will-animate .k-char {
@@ -666,13 +692,12 @@ img {
 }
 
 .greeting {
-    font-family: var(--font-mono);
     color: var(--yellow-primary);
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 8px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    transform: rotate(-1.2deg);
+    transform-origin: left center;
 }
 
 .name {
@@ -684,16 +709,20 @@ img {
     color: var(--text-white);
 }
 
+html[data-font="script"] .name {
+    font-size: clamp(2.1rem, 3.7vw, 3.65rem);
+}
+
 html[data-font="cyber"] .name,
 html[data-font="mono"] .name {
     font-size: clamp(1.5rem, 2.55vw, 2.55rem);
 }
 
 .role-line {
-    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+    font-size: clamp(1.45rem, 2.6vw, 2.15rem);
     font-weight: 600;
     margin-bottom: 20px;
-    min-height: 2.3rem;
+    min-height: 2.5rem;
 }
 
 .role-prefix {
@@ -703,8 +732,9 @@ html[data-font="mono"] .name {
 
 .typewriter {
     color: var(--yellow-primary);
+    font-size: 1.25em;
     border-right: 3px solid var(--blue-tint);
-    padding-right: 6px;
+    padding-right: 8px;
     animation: caretBlink 0.75s step-end infinite;
 }
 
@@ -1775,6 +1805,10 @@ main {
         grid-template-columns: 1fr;
         gap: 48px;
         text-align: center;
+    }
+
+    .greeting {
+        transform-origin: center;
     }
 
     .name {

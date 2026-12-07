@@ -132,8 +132,8 @@ document.addEventListener('DOMContentLoaded', () => {
     ========================================== */
     function initInteractiveFonts() {
         const fontModes = [
-            { id: 'syne', label: 'Syne' },
-            { id: 'space', label: 'Space' },
+            { id: 'hand', label: 'Hand' },
+            { id: 'script', label: 'Script' },
             { id: 'cyber', label: 'Cyber' },
             { id: 'mono', label: 'Mono' }
         ];
@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             char.style.fontWeight = String(weight);
                             char.style.transform = `translateY(${lift}px) scale(${scale})`;
                             if (!char.closest('.highlight-gradient')) {
-                                char.style.textShadow = `0 0 ${Math.round(intensity * 18)}px rgba(202, 247, 2, 0.75)`;
+                                char.style.textShadow = `0 0 ${Math.round(intensity * 14)}px rgba(202, 247, 2, 0.65)`;
                             }
                         } else {
                             char.style.fontWeight = '';
