@@ -1,13 +1,13 @@
 /**
- * Mohammed Rayees C - Three.js + 3D Scroll-Animated Portfolio
- * WebGL 3D Scene, Scroll Choreography, 3D Card Tilt, Skill Filters & EmailJS
+ * Mohammed Rayees C - Blue (#2a0ced), Yellow (#caf702), Black (#000000)
+ * Three.js 3D Scroll Scene, Scroll-Wave Card Tilt, Parallax, Skill Filters & EmailJS
  */
 
 document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ==========================================
-       1. Three.js 3D WebGL Scroll Background
+       1. Three.js 3D WebGL Scroll Fly-Through
     ========================================== */
     function initThreeScene() {
         const canvas = document.getElementById('three-bg-canvas');
@@ -21,24 +21,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 120);
         camera.position.z = 14;
 
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(window.innerWidth, window.innerHeight);
 
-        const particleCount = 420;
+        // #2a0ced (Blue) & #caf702 (Yellow) Particle Starfield
+        const particleCount = 460;
         const positions = new Float32Array(particleCount * 3);
         const colors = new Float32Array(particleCount * 3);
-        const blueColor = new THREE.Color(0x00a8ff);
-        const yellowColor = new THREE.Color(0xfacc15);
+        const blueColor = new THREE.Color(0x2a0ced);
+        const brightBlueColor = new THREE.Color(0x6c59ff);
+        const yellowColor = new THREE.Color(0xcaf702);
 
         for (let i = 0; i < particleCount; i++) {
-            positions[i * 3] = (Math.random() - 0.5) * 38;
-            positions[i * 3 + 1] = (Math.random() - 0.5) * 32;
-            positions[i * 3 + 2] = (Math.random() - 0.5) * 22;
+            positions[i * 3] = (Math.random() - 0.5) * 40;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 34;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 26;
 
-            const c = i % 3 === 0 ? yellowColor : blueColor;
+            const c = i % 3 === 0 ? yellowColor : (i % 2 === 0 ? blueColor : brightBlueColor);
             colors[i * 3] = c.r;
             colors[i * 3 + 1] = c.g;
             colors[i * 3 + 2] = c.b;
@@ -49,34 +51,36 @@ document.addEventListener('DOMContentLoaded', () => {
         particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
         const particleMat = new THREE.PointsMaterial({
-            size: 0.11,
+            size: 0.13,
             vertexColors: true,
             transparent: true,
-            opacity: 0.72
+            opacity: 0.85
         });
         const particles = new THREE.Points(particleGeo, particleMat);
         scene.add(particles);
 
-        const icoGeo = new THREE.IcosahedronGeometry(3.2, 1);
+        // Wireframe 3D Icosahedron (#2a0ced)
+        const icoGeo = new THREE.IcosahedronGeometry(3.3, 1);
         const icoMat = new THREE.MeshBasicMaterial({
-            color: 0x00a8ff,
+            color: 0x2a0ced,
             wireframe: true,
             transparent: true,
-            opacity: 0.15
+            opacity: 0.34
         });
         const icosahedron = new THREE.Mesh(icoGeo, icoMat);
-        icosahedron.position.set(6.2, 1.5, -2);
+        icosahedron.position.set(6.4, 1.4, -2);
         scene.add(icosahedron);
 
+        // Wireframe 3D Torus Ring (#caf702)
         const torusGeo = new THREE.TorusGeometry(2.4, 0.42, 12, 36);
         const torusMat = new THREE.MeshBasicMaterial({
-            color: 0xfacc15,
+            color: 0xcaf702,
             wireframe: true,
             transparent: true,
-            opacity: 0.13
+            opacity: 0.2
         });
         const torus = new THREE.Mesh(torusGeo, torusMat);
-        torus.position.set(-6.5, -2.2, -3.5);
+        torus.position.set(-6.5, -2.0, -3.5);
         scene.add(torus);
 
         let targetMouseX = 0;
@@ -96,19 +100,26 @@ document.addEventListener('DOMContentLoaded', () => {
         let animTime = 0;
         function animateThree() {
             animTime += 0.004;
-            const scrollFactor = window.scrollY * 0.0014;
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const scrollRatio = window.scrollY / maxScroll;
+            const scrollAngle = window.scrollY * 0.0016;
 
-            particles.rotation.y = animTime * 0.25 + scrollFactor * 0.6;
-            particles.rotation.x = scrollFactor * 0.25;
+            particles.rotation.y = animTime * 0.22 + scrollAngle * 0.65;
+            particles.rotation.x = scrollAngle * 0.3;
 
-            icosahedron.rotation.x = animTime * 0.55 + scrollFactor * 1.2;
-            icosahedron.rotation.y = animTime * 0.75 + scrollFactor * 0.9;
+            icosahedron.rotation.x = animTime * 0.5 + scrollAngle * 1.3;
+            icosahedron.rotation.y = animTime * 0.72 + scrollAngle * 1.0;
+            icosahedron.position.y = 1.4 - scrollRatio * 2.8;
 
-            torus.rotation.x = -animTime * 0.6 + scrollFactor * 1.1;
-            torus.rotation.y = animTime * 0.45 - scrollFactor * 0.8;
+            torus.rotation.x = -animTime * 0.55 + scrollAngle * 1.15;
+            torus.rotation.y = animTime * 0.42 - scrollAngle * 0.85;
+            torus.position.y = -2.0 + scrollRatio * 2.6;
 
-            camera.position.x += (targetMouseX - camera.position.x) * 0.04;
-            camera.position.y += (-targetMouseY - camera.position.y) * 0.04;
+            // Smooth 3D fly-through zoom on scroll
+            const targetZ = 14 - scrollRatio * 4.5;
+            camera.position.z += (targetZ - camera.position.z) * 0.06;
+            camera.position.x += (targetMouseX - camera.position.x) * 0.05;
+            camera.position.y += (-targetMouseY - camera.position.y) * 0.05;
             camera.lookAt(0, 0, 0);
 
             renderer.render(scene, camera);
@@ -193,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(runTypewriter, 500);
 
     /* ==========================================
-       4. Safe Scroll Reveal (Never Stuck Hidden)
+       4. Safe Scroll Reveal Choreography
     ========================================== */
     const revealElements = document.querySelectorAll('.reveal-item');
 
@@ -223,18 +234,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       5. Scroll Progress & Timeline Rail
+       5. Scroll Progress, Parallax, Scroll-Wave Tilt & Timeline
     ========================================== */
     const progressBar = document.getElementById('scroll-progress-bar');
+    const heroStage = document.getElementById('hero-parallax-stage');
+    const scrollTiltCards = document.querySelectorAll('[data-scroll-tilt]');
     const timelineWrapper = document.querySelector('.timeline-wrapper');
     const timelineFill = document.getElementById('timeline-rail-fill');
+    const timelineNodes = document.querySelectorAll('.timeline-node');
     const sections = document.querySelectorAll('section[id], header[id]');
 
     let scrollTicking = false;
 
     function updateOnScroll() {
         const scrollY = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const winH = window.innerHeight;
+        const docHeight = document.documentElement.scrollHeight - winH;
         const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
 
         if (progressBar) {
@@ -245,16 +260,46 @@ document.addEventListener('DOMContentLoaded', () => {
             navbar.classList.toggle('scrolled', scrollY > 40);
         }
 
+        // Hero 3D parallax glide on scroll
+        if (heroStage && !prefersReducedMotion) {
+            const heroShift = Math.min(70, scrollY * 0.14);
+            heroStage.style.transform = `translate3d(0, ${heroShift.toFixed(1)}px, 0)`;
+        }
+
+        // Scroll-driven subtle 3D wave tilt on cards passing through viewport
+        if (!prefersReducedMotion) {
+            const viewCenter = winH / 2;
+            scrollTiltCards.forEach(card => {
+                if (card.matches(':hover')) return;
+                const rect = card.getBoundingClientRect();
+                if (rect.bottom > 0 && rect.top < winH) {
+                    const cardCenter = rect.top + rect.height / 2;
+                    const normalized = Math.max(-1, Math.min(1, (cardCenter - viewCenter) / viewCenter));
+                    const scrollTilt = (-normalized * 3.5).toFixed(2);
+                    card.style.setProperty('--srx', `${scrollTilt}deg`);
+                } else {
+                    card.style.setProperty('--srx', '0deg');
+                }
+            });
+        }
+
+        // Timeline vertical glow fill & active milestone nodes
         if (timelineWrapper && timelineFill) {
             const rect = timelineWrapper.getBoundingClientRect();
-            const viewportFocus = window.innerHeight * 0.68;
+            const viewportFocus = winH * 0.68;
             const filledPx = viewportFocus - rect.top;
             const pct = Math.min(100, Math.max(0, (filledPx / rect.height) * 100));
             timelineFill.style.height = `${pct}%`;
+
+            timelineNodes.forEach(node => {
+                const nodeRect = node.getBoundingClientRect();
+                node.classList.toggle('node-active', nodeRect.top < viewportFocus);
+            });
         }
 
+        // Reveal any elements already scrolled into or past view
         document.querySelectorAll('.reveal-item.will-animate:not(.in-view)').forEach(el => {
-            if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+            if (el.getBoundingClientRect().top < winH * 0.96) {
                 el.classList.add('in-view');
             }
         });
@@ -311,6 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const rotateY = ((x - centerX) / centerX) * intensity;
                 const rotateX = -((y - centerY) / centerY) * intensity;
 
+                card.style.setProperty('--srx', '0deg');
                 card.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`);
                 card.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`);
                 card.style.setProperty('--ty', '-4px');

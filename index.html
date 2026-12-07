@@ -23,7 +23,7 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
     <link rel="shortcut icon" href="images/mypicture.png" type="image/x-icon">
 
     <!-- Three.js for 3D WebGL Scroll Background -->
@@ -31,7 +31,7 @@
     <!-- EmailJS API -->
     <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <!-- Portfolio Logic -->
-    <script defer src="script.js?v=3"></script>
+    <script defer src="script.js?v=4"></script>
 </head>
 <body>
     <!-- Top Scroll Progress Bar -->
@@ -106,7 +106,7 @@
 
             <!-- 3D Profile Showcase Card -->
             <div class="hero-visual reveal-item in-view" style="--delay: 120ms;">
-                <div class="hero-visual-stage">
+                <div class="hero-visual-stage" id="hero-parallax-stage">
                     <div class="card-3d hero-3d-frame" data-tilt-intensity="10">
                         <div class="card-3d-backplate plate-blue backplate-tl"></div>
                         <div class="card-3d-backplate plate-yellow backplate-br"></div>
@@ -149,7 +149,7 @@
                     </p>
                 </div>
 
-                <div class="about-lead card-3d shape-chamfer-diag reveal-item" data-tilt-intensity="5">
+                <div class="about-lead card-3d shape-chamfer-diag reveal-item" data-tilt-intensity="5" data-scroll-tilt>
                     <div class="card-3d-backplate plate-blue"></div>
                     <div class="card-3d-surface about-lead-surface">
                         <div class="card-3d-glare"></div>
@@ -165,7 +165,7 @@
 
                 <!-- 3D Shaped Role Cards -->
                 <div class="roles-grid">
-                    <article class="card-3d role-card shape-chamfer-tr reveal-item" data-tilt-intensity="9" style="--delay: 80ms;">
+                    <article class="card-3d role-card shape-chamfer-tr reveal-item" data-tilt-intensity="9" data-scroll-tilt style="--delay: 80ms;">
                         <div class="card-3d-backplate plate-blue"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
@@ -178,7 +178,7 @@
                         </div>
                     </article>
 
-                    <article class="card-3d role-card shape-chamfer-bl reveal-item" data-tilt-intensity="9" style="--delay: 160ms;">
+                    <article class="card-3d role-card shape-chamfer-bl reveal-item" data-tilt-intensity="9" data-scroll-tilt style="--delay: 160ms;">
                         <div class="card-3d-backplate plate-yellow"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
@@ -191,7 +191,7 @@
                         </div>
                     </article>
 
-                    <article class="card-3d role-card shape-chamfer-diag reveal-item" data-tilt-intensity="9" style="--delay: 240ms;">
+                    <article class="card-3d role-card shape-chamfer-diag reveal-item" data-tilt-intensity="9" data-scroll-tilt style="--delay: 240ms;">
                         <div class="card-3d-backplate plate-blue"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
@@ -228,7 +228,7 @@
                         <div class="timeline-node node-yellow">
                             <span class="node-core"></span>
                         </div>
-                        <article class="card-3d exp-card shape-chamfer-tr" data-tilt-intensity="7">
+                        <article class="card-3d exp-card shape-chamfer-tr" data-tilt-intensity="7" data-scroll-tilt>
                             <div class="card-3d-backplate plate-yellow"></div>
                             <div class="card-3d-surface">
                                 <div class="card-3d-glare"></div>
@@ -261,7 +261,7 @@
                         <div class="timeline-node node-blue">
                             <span class="node-core"></span>
                         </div>
-                        <article class="card-3d exp-card shape-chamfer-bl" data-tilt-intensity="7">
+                        <article class="card-3d exp-card shape-chamfer-bl" data-tilt-intensity="7" data-scroll-tilt>
                             <div class="card-3d-backplate plate-blue"></div>
                             <div class="card-3d-surface">
                                 <div class="card-3d-glare"></div>
@@ -313,14 +313,14 @@
                 <!-- 3D Shaped Animated Icon Skill Cards Grid -->
                 <div class="skills-3d-grid" id="skills-grid">
                     <!-- HTML -->
-                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11">
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11" data-scroll-tilt style="--delay: 30ms;">
                         <div class="card-3d-backplate plate-blue"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
                             <div class="skill-icon-wrap icon-float">
                                 <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                                    <path d="M11 8h42l-4 42-17 6-17-6L11 8z" fill="rgba(0,168,255,0.16)" stroke="#00a8ff" stroke-width="2.5"/>
-                                    <path d="M21 21h22l-1 6H27l1 6h13l-2 11-7 2-7-2-1-5" stroke="#facc15" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11 8h42l-4 42-17 6-17-6L11 8z" fill="rgba(42,12,237,0.22)" stroke="#5e47ff" stroke-width="2.5"/>
+                                    <path d="M21 21h22l-1 6H27l1 6h13l-2 11-7 2-7-2-1-5" stroke="#caf702" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </div>
                             <h3>HTML</h3>
@@ -329,13 +329,13 @@
                     </div>
 
                     <!-- CSS -->
-                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11">
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11" data-scroll-tilt style="--delay: 60ms;">
                         <div class="card-3d-backplate plate-blue"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
                             <div class="skill-icon-wrap icon-float">
                                 <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                                    <path d="M11 8h42l-4 42-17 6-17-6L11 8z" fill="rgba(37,99,235,0.22)" stroke="#38bdf8" stroke-width="2.5"/>
+                                    <path d="M11 8h42l-4 42-17 6-17-6L11 8z" fill="rgba(42,12,237,0.26)" stroke="#7561ff" stroke-width="2.5"/>
                                     <path d="M21 21h22l-3 12H25l-.5 4 7.5 3 7.5-3 1-4" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </div>
@@ -345,15 +345,15 @@
                     </div>
 
                     <!-- JavaScript -->
-                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11">
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11" data-scroll-tilt style="--delay: 90ms;">
                         <div class="card-3d-backplate plate-yellow"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
                             <div class="skill-icon-wrap icon-pulse">
                                 <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                                    <rect x="10" y="10" width="44" height="44" rx="6" fill="rgba(250,204,21,0.18)" stroke="#facc15" stroke-width="2.5"/>
-                                    <path d="M28 24v16c0 4-2 6-6 6-2 0-3.5-.8-4.5-2" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
-                                    <path d="M46 27c-1-2-3-3-5.5-3-3.2 0-5.5 1.8-5.5 4.4 0 3 2.5 4.1 6 5.2 3.2 1 5.5 2.2 5.5 5.2 0 3.2-2.6 5.2-6.5 5.2-3.4 0-5.8-1.4-7-3.6" stroke="#00a8ff" stroke-width="2.8" stroke-linecap="round"/>
+                                    <rect x="10" y="10" width="44" height="44" rx="6" fill="rgba(202,247,2,0.16)" stroke="#caf702" stroke-width="2.5"/>
+                                    <path d="M28 24v16c0 4-2 6-6 6-2 0-3.5-.8-4.5-2" stroke="#caf702" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M46 27c-1-2-3-3-5.5-3-3.2 0-5.5 1.8-5.5 4.4 0 3 2.5 4.1 6 5.2 3.2 1 5.5 2.2 5.5 5.2 0 3.2-2.6 5.2-6.5 5.2-3.4 0-5.8-1.4-7-3.6" stroke="#6c59ff" stroke-width="2.8" stroke-linecap="round"/>
                                 </svg>
                             </div>
                             <h3>JavaScript</h3>
@@ -362,14 +362,14 @@
                     </div>
 
                     <!-- Python (Animated Dual-Snake Icon) -->
-                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack data" data-tilt-intensity="11">
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack data" data-tilt-intensity="11" data-scroll-tilt style="--delay: 120ms;">
                         <div class="card-3d-backplate plate-yellow"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
                             <div class="skill-icon-wrap icon-float">
                                 <svg class="skill-svg python-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                                    <path d="M31.8 10c-9.4 0-8.8 4.1-8.8 4.1v4.3h9v1.3H19.4S13 19 13 28.5s5.6 9.1 5.6 9.1h3.3v-4.4s-.2-5.6 5.5-5.6h9.4s5.3.1 5.3-5.1v-8.5S42.9 10 31.8 10zm-5.1 2.9a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z" fill="#38bdf8"/>
-                                    <path d="M32.2 54c9.4 0 8.8-4.1 8.8-4.1v-4.3h-9v-1.3h12.6S51 45 51 35.5s-5.6-9.1-5.6-9.1h-3.3v4.4s.2 5.6-5.5 5.6h-9.4s-5.3-.1-5.3 5.1V50s-.8 4 10.3 4zm5.1-2.9a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z" fill="#facc15"/>
+                                    <path d="M31.8 10c-9.4 0-8.8 4.1-8.8 4.1v4.3h9v1.3H19.4S13 19 13 28.5s5.6 9.1 5.6 9.1h3.3v-4.4s-.2-5.6 5.5-5.6h9.4s5.3.1 5.3-5.1v-8.5S42.9 10 31.8 10zm-5.1 2.9a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z" fill="#5e47ff"/>
+                                    <path d="M32.2 54c9.4 0 8.8-4.1 8.8-4.1v-4.3h-9v-1.3h12.6S51 45 51 35.5s-5.6-9.1-5.6-9.1h-3.3v4.4s.2 5.6-5.5 5.6h-9.4s-5.3-.1-5.3 5.1V50s-.8 4 10.3 4zm5.1-2.9a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z" fill="#caf702"/>
                                 </svg>
                             </div>
                             <h3>Python</h3>
@@ -378,14 +378,14 @@
                     </div>
 
                     <!-- Node.js -->
-                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11">
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11" data-scroll-tilt style="--delay: 150ms;">
                         <div class="card-3d-backplate plate-blue"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
                             <div class="skill-icon-wrap icon-float">
                                 <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                                    <polygon points="32,8 53,20 53,44 32,56 11,44 11,20" fill="rgba(0,168,255,0.14)" stroke="#00a8ff" stroke-width="2.5"/>
-                                    <path d="M24 39V25l16 14V25" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <polygon points="32,8 53,20 53,44 32,56 11,44 11,20" fill="rgba(42,12,237,0.2)" stroke="#5e47ff" stroke-width="2.5"/>
+                                    <path d="M24 39V25l16 14V25" stroke="#caf702" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </div>
                             <h3>Node.js</h3>
@@ -394,16 +394,16 @@
                     </div>
 
                     <!-- Django -->
-                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11">
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11" data-scroll-tilt style="--delay: 180ms;">
                         <div class="card-3d-backplate plate-blue"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
                             <div class="skill-icon-wrap icon-pulse">
                                 <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                                    <rect x="10" y="10" width="44" height="44" rx="10" fill="rgba(37,99,235,0.22)" stroke="#38bdf8" stroke-width="2.5"/>
+                                    <rect x="10" y="10" width="44" height="44" rx="10" fill="rgba(42,12,237,0.24)" stroke="#6c59ff" stroke-width="2.5"/>
                                     <path d="M29 19v20c-3 1.2-7.5 1-9.5-1.2-2.2-2.4-2-7 .5-9.2 2-1.8 5.2-2 9-1.1" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M39 27v13c0 4.5-2 7-6 8.2" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
-                                    <circle cx="39" cy="21" r="2.2" fill="#facc15"/>
+                                    <path d="M39 27v13c0 4.5-2 7-6 8.2" stroke="#caf702" stroke-width="3" stroke-linecap="round"/>
+                                    <circle cx="39" cy="21" r="2.2" fill="#caf702"/>
                                 </svg>
                             </div>
                             <h3>Django</h3>
@@ -412,16 +412,16 @@
                     </div>
 
                     <!-- React (Spinning Atom Orbit Icon) -->
-                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11">
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="fullstack" data-tilt-intensity="11" data-scroll-tilt style="--delay: 210ms;">
                         <div class="card-3d-backplate plate-blue"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
                             <div class="skill-icon-wrap">
                                 <svg class="skill-svg react-spin" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                                    <circle cx="32" cy="32" r="4.5" fill="#facc15"/>
-                                    <ellipse cx="32" cy="32" rx="23" ry="9" stroke="#00a8ff" stroke-width="2.3"/>
-                                    <ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(60 32 32)" stroke="#38bdf8" stroke-width="2.3"/>
-                                    <ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(120 32 32)" stroke="#facc15" stroke-width="2.3" stroke-opacity="0.85"/>
+                                    <circle cx="32" cy="32" r="4.5" fill="#caf702"/>
+                                    <ellipse cx="32" cy="32" rx="23" ry="9" stroke="#5e47ff" stroke-width="2.4"/>
+                                    <ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(60 32 32)" stroke="#7c6aff" stroke-width="2.4"/>
+                                    <ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(120 32 32)" stroke="#caf702" stroke-width="2.3" stroke-opacity="0.9"/>
                                 </svg>
                             </div>
                             <h3>React</h3>
@@ -430,14 +430,14 @@
                     </div>
 
                     <!-- Streamlit -->
-                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data fullstack" data-tilt-intensity="11">
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data fullstack" data-tilt-intensity="11" data-scroll-tilt style="--delay: 240ms;">
                         <div class="card-3d-backplate plate-yellow"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
                             <div class="skill-icon-wrap icon-float">
                                 <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                                    <path d="M10 38l11-18 11 10 11-10 11 18-22 12-22-12z" fill="rgba(250,204,21,0.16)" stroke="#facc15" stroke-width="2.5" stroke-linejoin="round"/>
-                                    <path d="M21 20l11 30 11-30" stroke="#00a8ff" stroke-width="2.3" stroke-linejoin="round"/>
+                                    <path d="M10 38l11-18 11 10 11-10 11 18-22 12-22-12z" fill="rgba(202,247,2,0.16)" stroke="#caf702" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <path d="M21 20l11 30 11-30" stroke="#6c59ff" stroke-width="2.4" stroke-linejoin="round"/>
                                 </svg>
                             </div>
                             <h3>Streamlit</h3>
@@ -446,15 +446,15 @@
                     </div>
 
                     <!-- NumPy -->
-                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11">
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11" data-scroll-tilt style="--delay: 270ms;">
                         <div class="card-3d-backplate plate-blue"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
                             <div class="skill-icon-wrap icon-float">
                                 <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                                    <polygon points="32,9 53,21 32,33 11,21" fill="rgba(0,168,255,0.22)" stroke="#38bdf8" stroke-width="2.3"/>
-                                    <polygon points="11,21 32,33 32,55 11,43" fill="rgba(37,99,235,0.28)" stroke="#00a8ff" stroke-width="2.3"/>
-                                    <polygon points="53,21 32,33 32,55 53,43" fill="rgba(250,204,21,0.16)" stroke="#facc15" stroke-width="2.3"/>
+                                    <polygon points="32,9 53,21 32,33 11,21" fill="rgba(42,12,237,0.28)" stroke="#7c6aff" stroke-width="2.3"/>
+                                    <polygon points="11,21 32,33 32,55 11,43" fill="rgba(42,12,237,0.36)" stroke="#5e47ff" stroke-width="2.3"/>
+                                    <polygon points="53,21 32,33 32,55 53,43" fill="rgba(202,247,2,0.16)" stroke="#caf702" stroke-width="2.3"/>
                                 </svg>
                             </div>
                             <h3>NumPy</h3>
@@ -463,17 +463,17 @@
                     </div>
 
                     <!-- Pandas -->
-                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11">
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11" data-scroll-tilt style="--delay: 300ms;">
                         <div class="card-3d-backplate plate-yellow"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
                             <div class="skill-icon-wrap icon-pulse">
                                 <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                                    <rect x="18" y="12" width="6" height="16" rx="2" fill="#38bdf8"/>
-                                    <rect x="18" y="34" width="6" height="18" rx="2" fill="#38bdf8"/>
-                                    <rect x="29" y="18" width="6" height="28" rx="2" fill="#facc15"/>
-                                    <rect x="40" y="12" width="6" height="18" rx="2" fill="#00a8ff"/>
-                                    <rect x="40" y="36" width="6" height="16" rx="2" fill="#00a8ff"/>
+                                    <rect x="18" y="12" width="6" height="16" rx="2" fill="#6c59ff"/>
+                                    <rect x="18" y="34" width="6" height="18" rx="2" fill="#6c59ff"/>
+                                    <rect x="29" y="18" width="6" height="28" rx="2" fill="#caf702"/>
+                                    <rect x="40" y="12" width="6" height="18" rx="2" fill="#5e47ff"/>
+                                    <rect x="40" y="36" width="6" height="16" rx="2" fill="#5e47ff"/>
                                 </svg>
                             </div>
                             <h3>Pandas</h3>
@@ -482,15 +482,15 @@
                     </div>
 
                     <!-- Matplotlib -->
-                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11">
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11" data-scroll-tilt style="--delay: 330ms;">
                         <div class="card-3d-backplate plate-blue"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
                             <div class="skill-icon-wrap icon-float">
                                 <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                                    <circle cx="32" cy="32" r="21" fill="rgba(0,168,255,0.12)" stroke="#38bdf8" stroke-width="2.2"/>
-                                    <path d="M32 32V11a21 21 0 0 1 18 10L32 32z" fill="rgba(250,204,21,0.35)" stroke="#facc15" stroke-width="2"/>
-                                    <path d="M16 42l9-10 7 5 14-14" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="32" cy="32" r="21" fill="rgba(42,12,237,0.18)" stroke="#6c59ff" stroke-width="2.2"/>
+                                    <path d="M32 32V11a21 21 0 0 1 18 10L32 32z" fill="rgba(202,247,2,0.34)" stroke="#caf702" stroke-width="2"/>
+                                    <path d="M16 42l9-10 7 5 14-14" stroke="#caf702" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </div>
                             <h3>Matplotlib</h3>
@@ -499,15 +499,15 @@
                     </div>
 
                     <!-- Excel -->
-                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11">
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11" data-scroll-tilt style="--delay: 360ms;">
                         <div class="card-3d-backplate plate-yellow"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
                             <div class="skill-icon-wrap icon-pulse">
                                 <svg class="skill-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                                    <rect x="11" y="12" width="42" height="40" rx="5" fill="rgba(0,168,255,0.14)" stroke="#38bdf8" stroke-width="2.3"/>
+                                    <rect x="11" y="12" width="42" height="40" rx="5" fill="rgba(42,12,237,0.18)" stroke="#6c59ff" stroke-width="2.3"/>
                                     <path d="M25 12v40M11 25h42M11 38h42" stroke="rgba(148,163,184,0.35)" stroke-width="1.8"/>
-                                    <path d="M32 23l12 18M44 23L32 41" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M32 23l12 18M44 23L32 41" stroke="#caf702" stroke-width="3" stroke-linecap="round"/>
                                 </svg>
                             </div>
                             <h3>Excel</h3>
@@ -516,15 +516,15 @@
                     </div>
 
                     <!-- Power BI -->
-                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11">
+                    <div class="card-3d skill-card shape-hex-cut reveal-item" data-category="data" data-tilt-intensity="11" data-scroll-tilt style="--delay: 390ms;">
                         <div class="card-3d-backplate plate-yellow"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
                             <div class="skill-icon-wrap">
                                 <svg class="skill-svg pbi-bars" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                                    <rect class="bar-1" x="14" y="34" width="9" height="18" rx="2.5" fill="#00a8ff"/>
-                                    <rect class="bar-2" x="27.5" y="23" width="9" height="29" rx="2.5" fill="#facc15"/>
-                                    <rect class="bar-3" x="41" y="12" width="9" height="40" rx="2.5" fill="#ffd60a"/>
+                                    <rect class="bar-1" x="14" y="34" width="9" height="18" rx="2.5" fill="#5e47ff"/>
+                                    <rect class="bar-2" x="27.5" y="23" width="9" height="29" rx="2.5" fill="#caf702"/>
+                                    <rect class="bar-3" x="41" y="12" width="9" height="40" rx="2.5" fill="#dcff3d"/>
                                 </svg>
                             </div>
                             <h3>Power BI</h3>
@@ -561,7 +561,7 @@
                 </div>
 
                 <!-- Highlighted Flagship Project: Cyber E-lab Platform -->
-                <article class="card-3d flagship-project shape-chamfer-diag reveal-item" data-tilt-intensity="6">
+                <article class="card-3d flagship-project shape-chamfer-diag reveal-item" data-tilt-intensity="6" data-scroll-tilt>
                     <div class="card-3d-backplate plate-yellow"></div>
                     <div class="card-3d-surface flagship-surface">
                         <div class="card-3d-glare"></div>
@@ -597,7 +597,7 @@
 
                 <!-- Other Projects Grid -->
                 <div class="project-grid">
-                    <article class="card-3d project-card shape-chamfer-tr reveal-item" data-tilt-intensity="8" style="--delay: 80ms;">
+                    <article class="card-3d project-card shape-chamfer-tr reveal-item" data-tilt-intensity="8" data-scroll-tilt style="--delay: 80ms;">
                         <div class="card-3d-backplate plate-blue"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
@@ -621,7 +621,7 @@
                         </div>
                     </article>
 
-                    <article class="card-3d project-card shape-chamfer-bl reveal-item" data-tilt-intensity="8" style="--delay: 160ms;">
+                    <article class="card-3d project-card shape-chamfer-bl reveal-item" data-tilt-intensity="8" data-scroll-tilt style="--delay: 160ms;">
                         <div class="card-3d-backplate plate-yellow"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
@@ -644,7 +644,7 @@
                         </div>
                     </article>
 
-                    <article class="card-3d project-card shape-chamfer-diag reveal-item" data-tilt-intensity="8" style="--delay: 240ms;">
+                    <article class="card-3d project-card shape-chamfer-diag reveal-item" data-tilt-intensity="8" data-scroll-tilt style="--delay: 240ms;">
                         <div class="card-3d-backplate plate-blue"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
@@ -667,7 +667,7 @@
                         </div>
                     </article>
 
-                    <article class="card-3d project-card shape-chamfer-tr reveal-item" data-tilt-intensity="8" style="--delay: 320ms;">
+                    <article class="card-3d project-card shape-chamfer-tr reveal-item" data-tilt-intensity="8" data-scroll-tilt style="--delay: 320ms;">
                         <div class="card-3d-backplate plate-yellow"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
@@ -689,7 +689,7 @@
                         </div>
                     </article>
 
-                    <article class="card-3d project-card shape-chamfer-bl reveal-item" data-tilt-intensity="8" style="--delay: 400ms;">
+                    <article class="card-3d project-card shape-chamfer-bl reveal-item" data-tilt-intensity="8" data-scroll-tilt style="--delay: 400ms;">
                         <div class="card-3d-backplate plate-blue"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
@@ -727,7 +727,7 @@
 
                 <div class="contact-layout">
                     <!-- Left 3D Info Card -->
-                    <aside class="card-3d contact-info-card shape-chamfer-bl reveal-item" data-tilt-intensity="6">
+                    <aside class="card-3d contact-info-card shape-chamfer-bl reveal-item" data-tilt-intensity="6" data-scroll-tilt>
                         <div class="card-3d-backplate plate-blue"></div>
                         <div class="card-3d-surface contact-info-surface">
                             <div class="card-3d-glare"></div>
@@ -764,7 +764,7 @@
                     </aside>
 
                     <!-- Right 3D Contact Form Card (Same EmailJS API) -->
-                    <div class="card-3d contact-form-card shape-chamfer-tr reveal-item" data-tilt-intensity="5" style="--delay: 120ms;">
+                    <div class="card-3d contact-form-card shape-chamfer-tr reveal-item" data-tilt-intensity="5" data-scroll-tilt style="--delay: 120ms;">
                         <div class="card-3d-backplate plate-yellow"></div>
                         <div class="card-3d-surface">
                             <div class="card-3d-glare"></div>
