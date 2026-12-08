@@ -36,31 +36,6 @@
     --container-max: 1200px;
 }
 
-/* Interactive Font Mode Presets */
-html[data-font="hand"] {
-    --font-display: 'Syne', 'Space Grotesk', sans-serif;
-    --font-script: 'Caveat', cursive;
-    --font-body: 'Patrick Hand', 'Outfit', sans-serif;
-}
-
-html[data-font="script"] {
-    --font-display: 'Caveat', cursive;
-    --font-script: 'Caveat', cursive;
-    --font-body: 'Patrick Hand', 'Outfit', sans-serif;
-}
-
-html[data-font="cyber"] {
-    --font-display: 'Orbitron', 'Space Grotesk', sans-serif;
-    --font-script: 'Caveat', cursive;
-    --font-body: 'Space Grotesk', 'Outfit', sans-serif;
-}
-
-html[data-font="mono"] {
-    --font-display: 'JetBrains Mono', monospace;
-    --font-script: 'Caveat', cursive;
-    --font-body: 'JetBrains Mono', monospace;
-}
-
 *,
 *::before,
 *::after {
@@ -362,42 +337,6 @@ img {
     box-shadow: 0 6px 22px var(--yellow-glow);
 }
 
-.nav-controls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.font-toggle-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 14px;
-    background: rgba(42, 12, 237, 0.2);
-    border: 1px solid rgba(108, 89, 255, 0.6);
-    color: var(--text-white);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 700;
-    cursor: pointer;
-    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.font-toggle-btn .font-aa {
-    color: var(--yellow-primary);
-    font-family: var(--font-display);
-    font-size: 0.9rem;
-    font-weight: 800;
-}
-
-.font-toggle-btn:hover {
-    transform: translateY(-2px);
-    border-color: var(--yellow-primary);
-    background: rgba(42, 12, 237, 0.35);
-    box-shadow: 0 4px 16px var(--blue-glow);
-}
-
 .hamburger {
     display: none;
     background: transparent;
@@ -618,29 +557,33 @@ img {
    ========================================================================== */
 .reveal-item {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    translate: 0 0;
+    scale: 1;
     transition:
         opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+        translate 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        scale 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--delay, 0ms);
 }
 
 .reveal-item.will-animate {
     opacity: 0;
-    transform: translate3d(0, 42px, 0) scale(0.96);
+    translate: 0 42px;
+    scale: 0.96;
 }
 
 .reveal-item.will-animate.in-view {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    translate: 0 0;
+    scale: 1;
 }
 
 .section-header.will-animate {
-    transform: translate3d(-28px, 24px, 0);
+    translate: -28px 24px;
 }
 
 .section-header.will-animate.in-view {
-    transform: translate3d(0, 0, 0);
+    translate: 0 0;
 }
 
 /* ==========================================================================
@@ -663,34 +606,6 @@ img {
     gap: 40px;
 }
 
-.status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 16px;
-    margin-bottom: 22px;
-    background: rgba(42, 12, 237, 0.18);
-    border: 1px solid rgba(108, 89, 255, 0.55);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: #c4bcff;
-    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-}
-
-.pulse-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--yellow-primary);
-    box-shadow: 0 0 10px var(--yellow-primary);
-    animation: pulseGlow 1.8s infinite;
-}
-
-@keyframes pulseGlow {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.45); opacity: 0.65; }
-}
-
 .greeting {
     color: var(--yellow-primary);
     font-size: 1.65rem;
@@ -707,15 +622,6 @@ img {
     white-space: nowrap;
     margin-bottom: 14px;
     color: var(--text-white);
-}
-
-html[data-font="script"] .name {
-    font-size: clamp(2.1rem, 3.7vw, 3.65rem);
-}
-
-html[data-font="cyber"] .name,
-html[data-font="mono"] .name {
-    font-size: clamp(1.5rem, 2.55vw, 2.55rem);
 }
 
 .role-line {
@@ -1907,7 +1813,8 @@ main {
     .reveal-item,
     .reveal-item.will-animate {
         opacity: 1;
-        transform: none;
+        translate: none;
+        scale: none;
         transition: none;
     }
 
@@ -1920,7 +1827,6 @@ main {
     .hero-floating-badge,
     .animated-icon-float,
     .prism-ring,
-    .pulse-dot,
     .scroll-cue-line {
         animation: none !important;
         transition: none !important;

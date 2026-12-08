@@ -128,50 +128,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initThreeScene();
 
     /* ==========================================
-       1B. Interactive Variable & Kinetic Font Engine
+       1B. Interactive Kinetic Headings
     ========================================== */
-    function initInteractiveFonts() {
-        const fontModes = [
-            { id: 'hand', label: 'Hand' },
-            { id: 'script', label: 'Script' },
-            { id: 'cyber', label: 'Cyber' },
-            { id: 'mono', label: 'Mono' }
-        ];
-        const fontToggleBtn = document.getElementById('font-toggle-btn');
-        const fontModeLabel = document.getElementById('font-mode-label');
-        let currentFontIndex = 0;
-
-        function applyFontMode(index) {
-            const mode = fontModes[index % fontModes.length];
-            document.documentElement.setAttribute('data-font', mode.id);
-            if (fontModeLabel) {
-                fontModeLabel.textContent = mode.label;
-            }
-            try {
-                localStorage.setItem('rayees_font_mode', mode.id);
-            } catch (err) {
-                // Ignore storage errors in restricted environments
-            }
-        }
-
-        try {
-            const savedMode = localStorage.getItem('rayees_font_mode');
-            const foundIdx = fontModes.findIndex(m => m.id === savedMode);
-            if (foundIdx >= 0) {
-                currentFontIndex = foundIdx;
-            }
-        } catch (err) {
-            // Ignore storage errors
-        }
-        applyFontMode(currentFontIndex);
-
-        if (fontToggleBtn) {
-            fontToggleBtn.addEventListener('click', () => {
-                currentFontIndex = (currentFontIndex + 1) % fontModes.length;
-                applyFontMode(currentFontIndex);
-            });
-        }
-
+    function initKineticHeadings() {
         // Split headings into kinetic interactive characters while preserving child spans
         const kineticHeadings = document.querySelectorAll('.name, .section-title');
         const isFine = window.matchMedia('(pointer: fine)').matches;
@@ -270,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    initInteractiveFonts();
+    initKineticHeadings();
 
     /* ==========================================
        2. Mobile Navigation & Active Links
@@ -350,26 +309,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const revealElements = document.querySelectorAll('.reveal-item');
 
     if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        const revealGroupIndexes = new Map();
+
         revealElements.forEach(el => {
+            const groupIndex = revealGroupIndexes.get(el.parentElement) || 0;
+            revealGroupIndexes.set(el.parentElement, groupIndex + 1);
+            if (!el.style.getPropertyValue('--delay')) {
+                el.style.setProperty('--delay', `${Math.min(groupIndex, 4) * 70}ms`);
+            }
+
             const rect = el.getBoundingClientRect();
-            if (rect.top >= window.innerHeight * 0.95) {
-                el.classList.add('will-animate');
+            el.classList.add('will-animate');
+            if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                el.classList.add('in-view');
+            } else {
+                el.classList.remove('in-view');
             }
         });
 
         const revealObserver = new IntersectionObserver(
             entries => {
                 entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('in-view');
-                        revealObserver.unobserve(entry.target);
-                    }
+                    entry.target.classList.toggle('in-view', entry.isIntersecting);
                 });
             },
-            { threshold: 0.04, rootMargin: '0px 0px -10px 0px' }
+            { threshold: 0.08, rootMargin: '0px 0px -8% 0px' }
         );
 
-        document.querySelectorAll('.reveal-item.will-animate').forEach(el => {
+        revealElements.forEach(el => {
             revealObserver.observe(el);
         });
     }
@@ -434,12 +401,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 node.classList.toggle('node-active', nodeRect.top < viewportFocus);
             });
         }
-
-        document.querySelectorAll('.reveal-item.will-animate:not(.in-view)').forEach(el => {
-            if (el.getBoundingClientRect().top < winH * 0.96) {
-                el.classList.add('in-view');
-            }
-        });
 
         let currentId = 'home';
         sections.forEach(sec => {
